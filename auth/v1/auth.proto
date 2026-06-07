@@ -1,7 +1,7 @@
 syntax = "proto3";
 package auth.v1;
 
-option go_package = "github.com/zhalisher/myapp-buf/auth/v1;authv1";
+option go_package = "github.com/zhalisher/oner-buf/auth/v1;authv1";
 
 // Register
 message RegisterRequest{
