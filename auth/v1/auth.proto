@@ -1,0 +1,29 @@
+syntax = "proto3";
+package auth.v1;
+
+option go_package = "github.com/zhalisher/myapp-buf/auth/v1;authv1";
+
+// Register
+message RegisterRequest{
+    string email = 1;
+    string password = 2;
+    string name = 3;
+}
+message RegisterResponse{
+    string user_id = 1;
+    bool success = 2;
+}
+// Login
+message LoginRequest{
+    string email = 1;
+    string password = 2;
+}
+message LoginResponse{
+    string access_token = 1;
+    string refresh_token = 2;
+    int64 expires_in = 3;
+}
+service AuthService{
+    rpc Register (RegisterRequest) returns (RegisterResponse);
+    rpc Login (LoginRequest) returns (LoginResponse);
+}
